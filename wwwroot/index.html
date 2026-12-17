@@ -1,79 +1,436 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2eb">
-  <meta name="description" content="Template awal website CamperVan dengan ASP.NET Core .NET 10.">
-  <title>CamperVan — mulai petualangan</title>
-  <link rel="stylesheet" href="/css/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1419">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>Camper Van · Road Trip</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="CamperVan beranda">
-      <span class="brand-mark" aria-hidden="true">C</span>
-      <span>CamperVan</span>
-    </a>
-    <nav aria-label="Navigasi utama">
-      <a href="#tentang">Tentang</a>
-      <a href="#fitur">Fitur</a>
-      <a class="nav-cta" href="/health">Status aplikasi</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> TEMPLATE WEBSITE · .NET 10</p>
-        <h1 id="hero-title">Ruang untuk<br><em>petualangan baru.</em></h1>
-        <p class="lead">Ini halaman awal CamperVan. Ganti teks, warna, dan bagian-bagiannya sesuai kebutuhan aplikasi Anda.</p>
-        <a class="button" href="#fitur">Lihat template <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" role="img" aria-label="Ilustrasi sederhana van di alam">
-        <div class="sun"></div>
-        <div class="mountain mountain-back"></div>
-        <div class="mountain mountain-front"></div>
-        <div class="road"></div>
-        <div class="van">
-          <div class="van-window"></div>
-          <div class="van-door"></div>
-          <div class="wheel wheel-left"></div>
-          <div class="wheel wheel-right"></div>
+<!-- ===== SPRITE IKON (stroke, 24x24) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M5 3v6a2.5 2.5 0 0 0 5 0V3M7.5 11.5V21M17 21V3c-2.2 1.4-3.5 4-3.5 7 0 2.4 1.2 3.6 3.5 4"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 3h12l-1.4 15.2a2 2 0 0 1-2 1.8H9.4a2 2 0 0 1-2-1.8L6 3zm1.6 5 .9 9.5c.1.3.4.5.7.5h5.6c.3 0 .6-.2.7-.5L16.4 8H7.6z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.8a4.5 4.5 0 0 1 8 2.7c0 6.1-8 11-8 11z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.4 4.1 6 7.2 6 10.6a6 6 0 0 1-12 0c0-3.4 2.6-6.5 6-10.6z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
+    <symbol id="i-batt" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 10.5h2.5v3H18M9.5 9.5 7.5 12.5h3l-2 3"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2.5 12c3-4.5 8-6 12-3.5l3.5-3v13l-3.5-3c-4 2.5-9 1-12-3.5zM7.5 11.2h.01"/></symbol>
+    <symbol id="i-oven" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M7.5 6.5h.01M10.5 6.5h.01M7 12h10v5.5H7z"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21V5.5A2.5 2.5 0 0 1 6.5 3h5A2.5 2.5 0 0 1 14 5.5V21M3 21h12M6.5 7h5v4h-5zM14 9h1.8A2.2 2.2 0 0 1 18 11.2V16a1.5 1.5 0 0 0 3 0V8.5L18.5 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-axe" viewBox="0 0 24 24"><path d="M5 21 15 8"/><path d="M12 5.5c2-2.6 5.2-3 7.5-2.2.8 2.3.4 5.5-2.2 7.5L12 5.5z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.4.8 2.2 1.8 2.6C10.5 8 11 5.5 12 3z"/></symbol>
+    <symbol id="i-gun" viewBox="0 0 24 24"><path d="M3 8h13l3 2h2v3h-5l-1 3h-3l.6-3H8l-1 5H4l1.2-5H3z"/><path d="M21 5l-2 2"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-9M3 15h18v3M21 15v-3a3 3 0 0 0-3-3h-6v6"/><circle cx="7" cy="11.5" r="1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-heat" viewBox="0 0 24 24"><path d="M4 20h16M6 16c0-2 2-2 2-4s-2-2-2-4M12 16c0-2 2-2 2-4s-2-2-2-4M18 16c0-2 2-2 2-4s-2-2-2-4"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8.5A2 2 0 0 1 5 6.5h2L8.6 4h6.8L17 6.5h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-4A3.5 3.5 0 0 0 5 18.5V20M10.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M19 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 5.4h3.2M10.8 18.6h2.4"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h9A1.5 1.5 0 0 1 17 4.5V21M3 21h18M13.5 12h.01"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4v10a2 2 0 0 0 2 2h8M7 8h5M9.5 16v5M17 16v5"/></symbol>
+    <symbol id="i-stand" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v7M8 11.5l4-1.5 4 1.5M10 21l2-6 2 6"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2 11h10.5l2-8H7M9.5 20h.01M17 20h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM17 9.5l4 5M21 9.5l-4 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M8.5 3 4.5 21M15.5 3l4 18M12 5v3M12 11v3M12 17v3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5.5A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3H9M16 16.5 21 12l-5-4.5M21 12H9"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11M5.5 9.5V20h13V9.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4.5V11h-6.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8.5 8.5 0 1 1 16 0M12 13l3.5-4.5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  </defs>
+</svg>
+
+<div id="app" class="remote-hidden">
+  <canvas id="gl"></canvas>
+
+  <!-- ===== LOGIN / REGISTER ===== -->
+  <section id="screen-auth" class="screen">
+    <div class="split">
+      <aside class="hero" aria-hidden="true">
+        <div class="brand"><svg class="ic"><use href="#i-road"/></svg><span>Camper Van</span><small class="ver">v3.65</small></div>
+        <h1 class="hero-title">Jalan dulu,<br>tujuan menyusul.</h1>
+        <p class="hero-sub">Road trip bersama teman dalam satu van: mengemudi, menderek, dan bertahan hidup di dunia terbuka.</p>
+        <svg class="hero-van" viewBox="0 0 360 190" role="img">
+          <defs>
+            <linearGradient id="hv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b942" stop-opacity=".0"/><stop offset="1" stop-color="#f5b942" stop-opacity=".16"/></linearGradient>
+            <clipPath id="hv-clip"><path d="M44 150V88Q44 56 78 56H236Q270 56 288 84L316 122Q324 134 324 146V150Z"/></clipPath>
+          </defs>
+          <circle cx="292" cy="46" r="26" fill="url(#hv-sky)"/>
+          <path d="M0 172h360" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+          <path d="M20 182h40M96 182h40M172 182h40M248 182h40M324 182h30" stroke="#ffffff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
+          <g clip-path="url(#hv-clip)">
+            <rect x="40" y="50" width="290" height="104" fill="#2bb5a3"/>
+            <rect x="40" y="50" width="290" height="62" fill="#f3ead2"/>
+            <rect x="40" y="110" width="290" height="4" fill="#d9d3c0"/>
+            <rect x="40" y="136" width="290" height="14" fill="#1d8f80"/>
+          </g>
+          <g fill="#14262e" stroke="#0c171c" stroke-width="1.5">
+            <rect x="60" y="66" width="52" height="34" rx="9"/><rect x="120" y="66" width="52" height="34" rx="9"/><rect x="180" y="66" width="52" height="34" rx="9"/>
+            <path d="M242 66h18q12 0 22 16l8 18h-48z"/>
+          </g>
+          <circle cx="318" cy="128" r="6" fill="#ffe6a3"/>
+          <rect x="318" y="140" width="10" height="8" rx="2" fill="#c9d2d6"/>
+          <g><circle cx="104" cy="152" r="21" fill="#0c171c"/><circle cx="104" cy="152" r="12" fill="#e7ece9"/><circle cx="104" cy="152" r="4" fill="#9aa7ab"/></g>
+          <g><circle cx="262" cy="152" r="21" fill="#0c171c"/><circle cx="262" cy="152" r="12" fill="#e7ece9"/><circle cx="262" cy="152" r="4" fill="#9aa7ab"/></g>
+        </svg>
+        <ul class="hero-points">
+          <li><svg class="ic"><use href="#i-users"/></svg>Multiplayer, 1 van untuk bersama</li>
+          <li><svg class="ic"><use href="#i-fuel"/></svg>Beli &amp; jual barang lewat aplikasi Toko di HP</li>
+          <li><svg class="ic"><use href="#i-signal"/></svg>Derek tali depan &amp; belakang</li>
+        </ul>
+      </aside>
+
+      <div class="card" id="auth-card">
+        <div class="card-brand"><svg class="ic"><use href="#i-road"/></svg><span>Camper Van</span></div>
+        <h2 class="card-title">Selamat datang</h2>
+        <p class="sub">Masuk untuk melanjutkan perjalananmu.</p>
+
+        <div id="auth-back" hidden>
+          <div class="who"><span class="avatar" id="auth-back-av">?</span><div><small>Masuk sebagai</small><b id="auth-back-name"></b></div></div>
+          <button id="auth-continue" class="btn primary lg" type="button"><svg class="ic"><use href="#i-play"/></svg>Lanjutkan</button>
+          <button id="auth-switch" class="btn ghost" type="button">Ganti akun</button>
         </div>
-        <span class="art-label">JALAN TERBUKA, IDE BARU</span>
+
+        <div id="auth-forms">
+          <div class="seg" role="tablist">
+            <button id="tab-login" class="tab on" type="button" role="tab">Masuk</button>
+            <button id="tab-register" class="tab" type="button" role="tab">Daftar</button>
+          </div>
+          <form id="auth-form" autocomplete="on">
+            <label class="field"><span>Nama pemain</span><input id="in-name" name="username" type="text" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="3–16 huruf, angka, atau _"></label>
+            <label class="field"><span>Kata sandi</span><input id="in-pass" name="password" type="password" maxlength="64" autocomplete="current-password" placeholder="Minimal 6 karakter"></label>
+            <label class="field" id="lbl-pass2" hidden><span>Ulangi kata sandi</span><input id="in-pass2" type="password" maxlength="64" autocomplete="new-password"></label>
+            <div id="auth-err" class="err" role="alert"></div>
+            <button id="auth-submit" class="btn primary lg" type="submit">Masuk</button>
+          </form>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="details" id="tentang">
-      <div>
-        <p class="eyebrow">MULAI DARI SINI</p>
-        <h2>Website Anda sudah punya tempat.</h2>
+  <!-- ===== LOBBY ===== -->
+  <section id="screen-lobby" class="screen lobby2" hidden>
+    <div class="lb-bg" aria-hidden="true"><i class="lb-sun"></i><i class="lb-hill h1"></i><i class="lb-hill h2"></i><i class="lb-road"></i></div>
+    <div class="shell">
+      <header class="bar-top">
+        <div class="brand"><svg class="ic"><use href="#i-road"/></svg><span>Camper Van</span></div>
+        <button id="lb-gift" class="btn gift-b" type="button" aria-label="Hadiah"><span class="gi">🎁</span><span class="gt">Hadiah</span><i id="lb-gift-n" class="badge" hidden>0</i></button>
+        <div class="wallet" title="Saldo"><span class="w-ico">Rp</span><div><small>Saldo</small><b id="lobby-money">Rp 0</b></div></div>
+        <div class="who sm"><span class="avatar" id="lobby-av">?</span><div><small>Pemain</small><b id="lobby-name"></b></div></div>
+        <button id="lb-logout" class="btn ghost icon-l" type="button"><svg class="ic"><use href="#i-logout"/></svg><span>Keluar</span></button>
+      </header>
+
+      <section class="hero2">
+        <div class="h-txt"><small>Selamat datang kembali</small><h2 id="hero-name"></h2><p>Jelajahi dunia, bertahan hidup, jarah rumah, dan berkendara bersama teman.</p></div>
+        <div class="h-stats"><div><b id="st-hosts">0</b><small>Host online</small></div><div><b id="st-players">0</b><small>Pemain online</small></div><div><b id="st-ver">–</b><small>Versi</small></div></div>
+      </section>
+
+      <main class="lobby-grid">
+        <section class="panel-card">
+          <div class="pc-head"><span class="pc-ico"><svg class="ic"><use href="#i-globe"/></svg></span><div><h3>Jadi host</h3><p>Kamu menjalankan van, teman bisa masuk.</p></div></div>
+          <button id="lb-host-new" class="btn primary lg" type="button"><svg class="ic"><use href="#i-play"/></svg>Dunia baru (acak)</button>
+          <button id="lb-host-cont" class="btn ghost" type="button" hidden><svg class="ic"><use href="#i-refresh"/></svg>Lanjutkan dunia tersimpan</button>
+          <button id="lb-char" class="btn row-btn" type="button">
+            <span class="rb-ico"><svg class="ic"><use href="#i-user"/></svg></span>
+            <span class="rb-txt"><b>Karakter</b><small>Rambut, baju, warna</small></span>
+            <svg class="ic chev"><use href="#i-right"/></svg>
+          </button>
+          <p class="note"><svg class="ic"><use href="#i-info"/></svg>Biarkan halaman ini terbuka selama temanmu bermain.</p>
+        </section>
+
+        <section class="panel-card">
+          <div class="pc-head"><span class="pc-ico alt"><svg class="ic"><use href="#i-users"/></svg></span><div><h3>Gabung ke host</h3><p>Daftar host aktif, diperbarui otomatis.</p></div>
+            <button id="lb-refresh" class="btn ghost icon" type="button" aria-label="Muat ulang daftar"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+          <div id="lb-list" class="rooms"><p class="empty">Memuat daftar host…</p></div>
+        </section>
+      </main>
+      <div id="lobby-err" class="err center" role="alert"></div>
+    </div>
+
+    <!-- menu hadiah -->
+    <div id="gift-modal" class="modal" hidden>
+      <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+        <div class="mhead"><span class="gi">🎁</span><h3 id="gift-title">Hadiah</h3></div>
+        <div id="gift-list" class="glist"></div>
+        <p id="gift-msg" class="gmsg" role="status"></p>
+        <button id="gift-close" class="btn primary lg" type="button">Tutup</button>
       </div>
-      <p class="details-copy">Halaman ini disajikan dari folder <code>wwwroot</code>. Tambahkan aset CSS, JavaScript, gambar, atau halaman HTML Anda di folder yang sama.</p>
-    </section>
+    </div>
+  </section>
 
-    <section class="feature-grid" id="fitur" aria-label="Informasi template">
-      <article class="feature-card">
-        <span class="card-number">01</span>
-        <h3>Frontend statis</h3>
-        <p>HTML dan CSS sederhana, tanpa dependensi eksternal. Ubah langsung sesuai identitas produk Anda.</p>
-      </article>
-      <article class="feature-card">
-        <span class="card-number">02</span>
-        <h3>Backend siap</h3>
-        <p>API tersedia di <a href="/api"><code>/api</code></a> dan pemeriksaan kesehatan di <a href="/health"><code>/health</code></a>.</p>
-      </article>
-      <article class="feature-card">
-        <span class="card-number">03</span>
-        <h3>Siap dikembangkan</h3>
-        <p>File statis ini ikut dipaketkan saat Docker image dibangun ulang dan dipasang di Altare.</p>
-      </article>
-    </section>
-  </main>
+  <!-- ===== KARAKTER ===== -->
+  <section id="screen-char" class="screen" hidden>
+    <div class="shell"><div id="char-box"></div></div>
+  </section>
 
-  <footer>
-    <span>CamperVan</span>
-    <span>Template awal · ASP.NET Core 10</span>
-  </footer>
+  <!-- ===== DOWNLOAD RESOURCE ===== -->
+  <section id="screen-load" class="screen" hidden>
+    <div class="ld-top"></div>
+    <div class="ld-brand"><b class="ld-name">RAKADEV2012</b><span class="ld-sub">STUDIO</span></div>
+    <div class="ld-bottom">
+      <div class="ld-mid">
+        <div class="meter ld-meter"><i id="load-bar"></i></div>
+        <div class="ld-info">
+        <p id="load-title" class="load-title">Mengunduh resource game…</p>
+        <div class="load-row"><span id="load-detail" class="detail"></span><b id="load-pct" class="pct">0%</b></div>
+        <div id="load-err" class="err" role="alert"></div>
+        <button id="load-retry" class="btn ghost" type="button" hidden><svg class="ic"><use href="#i-refresh"/></svg>Coba lagi</button>
+        <button id="load-start" class="btn primary lg" type="button" hidden><svg class="ic"><use href="#i-play"/></svg>Mulai main</button>
+        </div>
+      </div>
+      <div class="ld-powered">Powered by Raka &amp; Claude AI</div>
+    </div>
+  </section>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" hidden>
+
+    <!-- kiri atas: status + pemain -->
+    <div id="left-col">
+      <div id="vitals" class="hud-card" role="group" aria-label="Status">
+        <div class="vital blood"><svg class="ic"><use href="#i-drop"/></svg><div class="vbody"><div class="vhead"><span>Darah</span><b id="v-blood">100</b></div><div class="bar"><i id="b-blood"></i></div></div></div>
+        <div class="vital hunger"><svg class="ic"><use href="#i-food"/></svg><div class="vbody"><div class="vhead"><span>Lapar</span><b id="v-hunger">80</b></div><div class="bar"><i id="b-hunger"></i></div></div></div>
+        <div class="vital thirst"><svg class="ic"><use href="#i-cup"/></svg><div class="vbody"><div class="vhead"><span>Haus</span><b id="v-thirst">85</b></div><div class="bar"><i id="b-thirst"></i></div></div></div>
+        <div class="vital energy"><svg class="ic"><use href="#i-bolt"/></svg><div class="vbody"><div class="vhead"><span>Energi</span><b id="v-energy">90</b></div><div class="bar"><i id="b-energy"></i></div></div></div>
+        <div class="vital btp" id="vt-temp" hidden><svg class="ic"><use href="#i-heat"/></svg><div class="vbody"><div class="vhead"><span>Suhu</span><b id="v-bodyt">36.6°</b></div><div class="bar"><i id="b-bodyt"></i></div></div></div>
+        <div class="vital fuel"><svg class="ic"><use href="#i-batt"/></svg><div class="vbody"><div class="vhead"><span>Baterai</span><b id="v-fuel">80%</b></div><div class="bar"><i id="b-fuel"></i></div><div class="watt"><b id="w-in" class="in">+0 W</b><b id="w-out" class="out">−0 W</b></div></div></div>
+        <div class="vfoot"><svg class="ic"><use href="#i-clock"/></svg><span id="clock">08:00</span><small id="v-solar" class="solar">☀ 0.0 kW</small></div>
+      </div>
+      <div class="chips" id="chiprow">
+      <div id="plist" class="chip" title="Pemain"><svg class="ic"><use href="#i-users"/></svg><span id="plist-t">1</span></div>
+      <div id="wxchip" class="chip" title="Cuaca &amp; suhu"><span id="wx-i">☀️</span><span id="wx-t">Cerah</span><span class="wx-sep">·</span><span id="wx-temp">27°C</span></div>
+      </div>
+    </div>
+
+    <!-- tengah atas: notifikasi + remot derek -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="remote" class="hud-card" role="group" aria-label="Remot derek">
+      <div class="rhead"><span><svg class="ic"><use href="#i-signal"/></svg>Remot derek</span><button id="remote-close" class="x" type="button" aria-label="Tutup remot"><svg class="ic"><use href="#i-close"/></svg></button></div>
+      <div class="wrow" id="w-front">
+        <div class="wname"><span id="w-front-led" class="led off"></span><div><b>Depan</b><small id="w-front-st"></small></div></div>
+        <div class="wbtns">
+          <button id="w-front-fire" class="rb" type="button">PASANG</button>
+          <button id="w-front-reel" class="rb dis" type="button">TARIK</button>
+          <button id="w-front-slack" class="rb dis" type="button">KENDUR</button>
+        </div>
+      </div>
+      <div class="wrow" id="w-rear">
+        <div class="wname"><span id="w-rear-led" class="led off"></span><div><b>Belakang</b><small id="w-rear-st"></small></div></div>
+        <div class="wbtns">
+          <button id="w-rear-fire" class="rb" type="button">PASANG</button>
+          <button id="w-rear-reel" class="rb dis" type="button">TARIK</button>
+          <button id="w-rear-slack" class="rb dis" type="button">KENDUR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- kanan atas: perkakas + peta -->
+    <div id="right-col">
+      <div id="tools" class="hud-card" role="toolbar" aria-label="Perkakas">
+        <button id="btn-remote" class="tb" type="button" title="Remot derek" aria-label="Remot derek"><svg class="ic"><use href="#i-signal"/></svg></button>
+        <button id="btn-engine" class="tb on" type="button" title="Mesin (F)" aria-label="Mesin"><svg class="ic"><use href="#i-key"/></svg></button>
+        <button id="btn-lights" class="tb" type="button" title="Lampu (L)" aria-label="Lampu"><svg class="ic"><use href="#i-bulb"/></svg></button>
+        <button id="btn-heat" class="tb" type="button" title="Pemanas (H)" aria-label="Pemanas"><svg class="ic"><use href="#i-heat"/></svg></button>
+        <button id="btn-cam" class="tb" type="button" title="Kamera (V)" aria-label="Kamera"><svg class="ic"><use href="#i-cam"/></svg></button>
+        <button id="btn-sleep" class="tb" type="button" title="Tidur (Z)" aria-label="Tidur"><svg class="ic"><use href="#i-moon"/></svg></button>
+        <button id="btn-phone" class="tb" type="button" title="Handphone (M)" aria-label="Handphone"><svg class="ic"><use href="#i-phone"/></svg><span id="v-phone" class="badge" hidden>0</span></button>
+        <button id="btn-eat" class="tb" type="button" title="Tas (I)" aria-label="Tas"><svg class="ic"><use href="#i-bag"/></svg><span id="v-bag" class="badge" hidden>0</span></button>
+        <button id="btn-menu" class="tb" type="button" title="Menu (Esc)" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      </div>
+      <div id="mapbox"><canvas id="mini" width="200" height="200"></canvas></div>
+    </div>
+
+    <!-- tengah bawah: aksi kontekstual -->
+    <div id="ctx-dock">
+    </div>
+
+    <!-- instrumen -->
+    <div id="speedo" class="hud-card" aria-label="Instrumen">
+      <div class="spd"><b id="speed">0</b><small>km/j</small></div>
+      <div class="rpmbar" aria-hidden="true"><i id="rpm"></i></div>
+      <div class="lamps">
+        <span id="lamp-eng" class="lamp" title="Mesin"><svg class="ic"><use href="#i-key"/></svg></span>
+        <span id="lamp-lig" class="lamp" title="Lampu"><svg class="ic"><use href="#i-bulb"/></svg></span>
+        <span id="lamp-fuel" class="lamp" title="Baterai menipis"><svg class="ic"><use href="#i-batt"/></svg></span>
+        <span id="hand-warn" class="lamp" title="Rem tangan">P</span>
+      </div>
+    </div>
+
+    <!-- joystick (jalan kaki) -->
+    <div id="stick"><i class="tick t1"></i><i class="tick t2"></i><i class="tick t3"></i><i class="tick t4"></i><i id="stick-knob"></i></div>
+
+    <!-- memancing: petunjuk & bar melawan ikan -->
+    <div id="fish-hud" hidden><div class="fh-t" id="fh-t"></div><div class="fh-bar"><i id="fh-b"></i></div></div>
+
+    <!-- aksi karakter (pintu / kursi) -->
+    <div id="act-dock">
+      <button id="btn-dopen" class="act c-go" type="button"><svg class="ic"><use href="#i-unlock"/></svg><span>Buka pintu</span></button>
+      <button id="btn-dclose" class="act c-out" type="button"><svg class="ic"><use href="#i-lock"/></svg><span>Tutup pintu</span></button>
+      <button id="btn-oven" class="act c-info" type="button"><svg class="ic"><use href="#i-oven"/></svg><span>Oven</span></button>
+      <button id="btn-sit" class="act c-seat" type="button" data-key="H"><svg class="ic"><use href="#i-seat"/></svg><span>Duduk</span></button>
+      <button id="btn-stand" class="act c-out" type="button" data-key="H"><svg class="ic"><use href="#i-stand"/></svg><span>Berdiri</span></button>
+    </div>
+    <button id="btn-jump" class="pad round" type="button" aria-label="Lompat"><svg class="ic"><use href="#i-jump"/></svg></button>
+
+    <!-- setir -->
+    <div id="steer">
+      <button id="btn-left" class="pad arrow" type="button" aria-label="Belok kiri"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button id="btn-right" class="pad arrow" type="button" aria-label="Belok kanan"><svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
+
+    <!-- pedal & gigi -->
+    <div id="pedals">
+      <div class="col">
+        <button id="btn-hand" class="pad hand" type="button"><span>P</span><small>Rem tangan</small></button>
+        <button id="btn-brake" class="pad brake" type="button"><span>REM</span></button>
+      </div>
+      <div class="col gears">
+        <button id="gear-up" class="pad gbtn" type="button" aria-label="Naik gigi"><svg class="ic"><use href="#i-up"/></svg></button>
+        <div id="gear-disp" class="neutral">N</div>
+        <button id="gear-down" class="pad gbtn" type="button" aria-label="Turun gigi"><svg class="ic"><use href="#i-down"/></svg></button>
+      </div>
+      <button id="btn-gas" class="pad gas" type="button"><span>GAS</span></button>
+    </div>
+  </div>
+
+  <div id="vig"></div>
+  <div id="dying"></div>
+  <div id="xhair" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div id="wxov" aria-hidden="true"></div>
+  <div id="deadov"><div class="dead-in"><svg class="ic big"><use href="#i-heart"/></svg><h2>Kamu pingsan…</h2><p>Darah habis. Kamu akan bangun lagi di dekat van.</p></div></div>
+
+  <!-- ===== TIDUR ===== -->
+  <div id="sleepov">
+    <div class="sleep-in">
+      <svg class="ic big"><use href="#i-moon"/></svg>
+      <h2>Tidur…</h2>
+      <button id="btn-wake" class="btn primary lg" type="button"><svg class="ic"><use href="#i-sun"/></svg>Bangun</button>
+    </div>
+  </div>
+
+  <!-- ===== MENU JEDA ===== -->
+  <div id="menu">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu jeda">
+      <header class="sheet-head">
+        <div><h2>Jeda <small class="ver" id="ver-js"></small></h2><p id="m-players" class="sub-l">–</p></div>
+        <button id="m-close" class="btn ghost icon" type="button" aria-label="Tutup"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+
+      <div class="sheet-body">
+        <section class="grp">
+          <h4>Tampilan &amp; suara</h4>
+          <div class="setrow"><span class="sl"><svg class="ic"><use href="#i-sun"/></svg>Kecerahan</span>
+            <span class="step"><button id="m-bright-dn" class="btn ghost icon" type="button" aria-label="Kurangi">−</button><b id="m-bright-val">90%</b><button id="m-bright-up" class="btn ghost icon" type="button" aria-label="Tambah">+</button></span></div>
+          <div class="setrow"><span class="sl"><svg class="ic"><use href="#i-eye"/></svg>Jarak render</span>
+            <span class="step"><button id="m-far-dn" class="btn ghost icon" type="button" aria-label="Kurangi">−</button><b id="m-far-val">16 chunk</b><button id="m-far-up" class="btn ghost icon" type="button" aria-label="Tambah">+</button></span></div>
+          <div class="setrow"><span class="sl"><svg class="ic"><use href="#i-eye"/></svg>Resolusi</span>
+            <span class="step"><button id="m-res-dn" class="btn ghost icon" type="button" aria-label="Kurangi">−</button><b id="m-res-val">Otomatis</b><button id="m-res-up" class="btn ghost icon" type="button" aria-label="Tambah">+</button></span></div>
+          <div class="two">
+            <button id="m-sound" class="btn ghost" type="button"><svg class="ic"><use href="#i-vol"/></svg><span>Suara: hidup</span></button>
+            <button id="m-full" class="btn ghost" type="button"><svg class="ic"><use href="#i-expand"/></svg><span>Layar penuh</span></button>
+          </div>
+        </section>
+
+        <section class="grp">
+          <h4>Permainan</h4>
+          <button id="m-road" class="btn ghost wide" type="button"><svg class="ic"><use href="#i-road"/></svg><span>Pindahkan van ke jalan</span></button>
+          <div class="two">
+            <button id="m-lobby" class="btn ghost" type="button"><svg class="ic"><use href="#i-home"/></svg><span>Ke lobby</span></button>
+            <button id="m-logout" class="btn ghost danger" type="button"><svg class="ic"><use href="#i-logout"/></svg><span>Keluar akun</span></button>
+          </div>
+        </section>
+
+        <section class="grp guide">
+          <h4>Panduan</h4>
+          <input type="radio" name="gd" id="gd1" checked><input type="radio" name="gd" id="gd2"><input type="radio" name="gd" id="gd3"><input type="radio" name="gd" id="gd4"><input type="radio" name="gd" id="gd5">
+          <div class="gtabs">
+            <label for="gd1">Dasar</label><label for="gd2">Mengemudi</label><label for="gd3">Derek</label><label for="gd4">Bertahan</label><label for="gd5">Keyboard</label>
+          </div>
+          <div class="gpanes">
+            <div class="gp p1"><ul>
+              <li>Semua pemain memakai <b>1 van yang sama</b>. Jalan kaki dengan joystick kiri; geser layar untuk menoleh.</li>
+              <li>Dekati salah satu pintu (geser kiri, depan kiri, depan kanan) → <b>Buka pintu</b>, lalu <b>berjalan masuk</b> lewat pintu. Dekati kursi → <b>Duduk</b>. Hanya yang duduk di kursi sopir (depan kiri) yang menyetir.</li>
+              <li>Di dalam van, geser layar untuk melihat 360°. Tombol kamera mengganti sudut pandang.</li>
+            </ul></div>
+            <div class="gp p2"><ul>
+              <li><b>Gigi:</b> ▲/▼ (R, N, 1–5). Mulai dari N → naik ke 1, tahan <b>GAS</b>.</li>
+              <li>Gigi rendah = tenaga besar; gigi tinggi = kecepatan tinggi.</li>
+              <li><b>Rem tangan:</b> tombol P (saat diam: kunci/lepas). <b>Rem:</b> tahan tombol REM.</li>
+              <li><b>Pintu van:</b> ada 3 pintu — geser (kiri), depan kiri, depan kanan. Dekati pintu, tekan <b>Buka pintu</b>, lalu berjalan masuk atau keluar; interior terlihat dari luar saat pintu terbuka. <b>Tutup pintu</b> setelahnya. Semua pintu menutup sendiri saat van melaju.</li>
+              <li><b>Handphone:</b> sudah kamu miliki sejak awal; buka lewat tombol HP di bar atas atau M; layar HP bisa digeser lewat gagang di atasnya. Tarik dari atas layar HP untuk WiFi, hotspot (100 m), data seluler (tower ≤4 km). Baterai habis saat HP dibuka, terisi saat ditutup.</li>
+              <li><b>Drift:</b> di jalan tanah, gas kuat + belok tajam, lalu <b>tahan P</b> sebentar saat melaju; luruskan dengan setir berlawanan.</li>
+            </ul></div>
+            <div class="gp p3"><ul>
+              <li>Buka <b>Remot derek</b>. Arahkan van ke pohon atau batu sampai cincin muncul.</li>
+              <li><b>Pasang</b> → <b>Tarik</b>: van ditarik otomatis. Tali depan menarik ke depan, tali belakang ke belakang.</li>
+              <li><b>Kendur</b> (tahan) mengulur tali.</li>
+            </ul></div>
+            <div class="gp p4"><ul>
+              <li><b>Tas</b>: makan/minum untuk mengisi lapar, haus &amp; energi; <b>obat</b> (toko, tab Obat) menambah darah. <b>Tidur</b> memulihkan energi (matikan mesin).</li>
+              <li><b>Suhu</b> mengikuti cuaca dan jam (malam sejuk, siang panas, panas ekstrem saat cuaca Panas, lebih dingin di tempat tinggi). Makin panas, <b>haus</b> berkurang makin cepat. Bila lapar atau haus habis, <b>darah</b> berkurang 8%/dtk; darah pulih 4%/dtk saat lapar &amp; haus di atas 50. Darah habis = pingsan.</li>
+              <li><b>Cuaca</b> acak: cerah, panas, mendung, hujan. Saat hujan jalan licin di luar atap (atap van tetap kering).</li>
+              <li>Belanja &amp; jual barang lewat aplikasi Toko di HP (pakai Rp). Item starter kit tidak bisa dijual.</li>
+            </ul></div>
+            <div class="gp p5">
+              <div class="keys">
+                <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Jalan / gas, belok, rem</span></div>
+                <div><kbd>Spasi</kbd><span>Lompat / rem tangan</span></div>
+                <div><kbd>O</kbd><kbd>H</kbd><span>Buka/tutup pintu · duduk/berdiri</span></div>
+                <div><kbd>Q</kbd><kbd>E</kbd><span>Gigi turun / naik</span></div>
+                <div><kbd>F</kbd><kbd>L</kbd><kbd>V</kbd><span>Mesin · lampu · kamera</span></div>
+                <div><kbd>I</kbd><kbd>Z</kbd><kbd>K</kbd><span>Tas · tidur · toko</span></div>
+                <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><span>Derek: pasang/tarik depan · belakang</span></div>
+                <div><kbd>R</kbd><kbd>T</kbd><span>Kendurkan tali depan / belakang</span></div>
+                <div><kbd>Esc</kbd><span>Menu jeda</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="sheet-foot"><button id="m-resume" class="btn primary lg" type="button"><svg class="ic"><use href="#i-play"/></svg>Lanjut bermain</button></footer>
+    </div>
+  </div>
+</div>
+
+<div id="rotate"><div><svg class="ic rot"><use href="#i-rotate"/></svg><p>Putar perangkat ke mode <b>landscape</b></p></div></div>
+<script src="app.js"></script>
 </body>
 </html>

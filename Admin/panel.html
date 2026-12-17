@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel Admin</title>
+<style>
+  :root { --bg: #0b1418; --card: #12222a; --line: #223742; --ink: #e8f1f4; --ink2: #9db3bc; --acc: #3ddbb7; --acc-ink: #04231c; --red: #ff7a6e; --amber: #ffc24d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; } h2 { font-size: 15px; margin: 0 0 10px; }
+  p.sub { margin: 0 0 16px; color: var(--ink2); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  input[type=text], input[type=password], select { width: 100%; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #0d1a20; color: var(--ink); padding: 0 12px; font: inherit; }
+  button { height: 38px; border-radius: 10px; border: 0; background: #1d3541; color: var(--ink); font: inherit; font-weight: 600; padding: 0 14px; cursor: pointer; }
+  button.pri { background: var(--acc); color: var(--acc-ink); } button.del { color: var(--red); } button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; } .row > input { flex: 1; min-width: 0; }
+  .msg { min-height: 20px; margin: 8px 0 0; font-size: 13px; } .msg.err { color: var(--red); } .msg.ok { color: var(--acc); }
+  label.l { display: block; font-size: 13px; color: var(--ink2); margin: 12px 0 4px; }
+  .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .menu button { height: 96px; font-size: 17px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; }
+  .menu button small { font-weight: 400; color: var(--ink2); font-size: 12px; } .menu button:hover { border-color: var(--acc); }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; } .top h1 { flex: 1; margin: 0; }
+  .item { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); } .item:first-child { border-top: 0; }
+  .item .info { flex: 1 1 200px; min-width: 0; } .item .info b { display: block; overflow-wrap: anywhere; } .item .info small { color: var(--ink2); overflow-wrap: anywhere; }
+  .item .act { display: flex; gap: 6px; } .item .act button { height: 34px; padding: 0 12px; font-size: 13px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #5b6b73; margin-right: 6px; } .dot.on { background: var(--acc); box-shadow: 0 0 6px var(--acc); }
+  .tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; margin-left: 6px; background: #3a1d1d; color: var(--red); font-weight: 700; }
+  .opt { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; cursor: pointer; }
+  .opt input { margin-top: 4px; } .opt.on { border-color: var(--acc); background: rgba(61,219,183,.07); } .opt span small { display: block; color: var(--ink2); font-size: 12px; }
+  .pick { max-height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 6px; }
+  .pick label { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--line); cursor: pointer; } .pick label:first-child { border-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .chip { background: #1d3541; border-radius: 999px; padding: 3px 6px 3px 10px; font-size: 13px; display: flex; gap: 4px; align-items: center; }
+  .chip button { height: 20px; width: 20px; padding: 0; border-radius: 50%; background: #2c4a59; font-size: 12px; }
+  .time { display: flex; gap: 6px; align-items: center; } .time select { width: 86px; } .money { font-variant-numeric: tabular-nums; color: var(--amber); font-weight: 700; }
+  .foot { display: flex; gap: 8px; margin-top: 16px; } .foot button { flex: 1; height: 42px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card" id="login" hidden>
+    <h1>Panel Admin</h1>
+    <p class="sub">Halaman ini tidak ada di dalam game. Masukkan kunci admin (sama dengan admin musik).</p>
+    <form class="row" id="f-login"><input type="password" id="key" placeholder="Kunci admin" autocomplete="current-password" required><button class="pri" type="submit">Masuk</button></form>
+    <p class="msg" id="m-login"></p>
+  </section>
+
+  <div id="app" hidden>
+    <!-- beranda -->
+    <section id="v-home">
+      <div class="top"><h1>Panel Admin</h1><button id="b-out" type="button">Keluar</button></div>
+      <p class="sub">Pilih menu.</p>
+      <div class="menu">
+        <button type="button" data-go="players">👥 Player<small>Akun, status, uang, ban</small></button>
+        <button type="button" data-go="give">🎁 Giveaway<small>Bagikan Rp ke pemain</small></button>
+        <button type="button" id="b-music">🎵 Musik<small>Unggah &amp; atur lagu</small></button>
+      </div>
+    </section>
+
+    <!-- player -->
+    <section id="v-players" hidden>
+      <div class="top"><button type="button" data-go="home">← Panel</button><h1>Player</h1><button type="button" id="b-pr">Muat ulang</button></div>
+      <div class="card">
+        <input type="text" id="q-pl" placeholder="Cari nama akun…" autocomplete="off">
+        <p class="sub" id="pl-sum" style="margin:8px 0 0"></p>
+        <div id="pl-list"></div>
+      </div>
+      <p class="msg" id="m-pl"></p>
+    </section>
+
+    <!-- giveaway: daftar -->
+    <section id="v-give" hidden>
+      <div class="top"><button type="button" data-go="home">← Panel</button><h1>Giveaway</h1><button class="pri" type="button" id="b-gadd">+ Tambahkan giveaway</button></div>
+      <div class="card"><div id="g-list"></div></div>
+      <p class="msg" id="m-g"></p>
+    </section>
+
+    <!-- giveaway: form tambah / edit -->
+    <section id="v-gform" hidden>
+      <div class="top"><h1 id="gf-title">Tambah giveaway</h1></div>
+      <div class="card">
+        <h2>Untuk siapa</h2>
+        <label class="opt" data-r="who"><input type="radio" name="who" value="all"><span>Semua orang<small>Semua akun, termasuk yang daftar nanti</small></span></label>
+        <label class="opt" data-r="who"><input type="radio" name="who" value="list"><span>Pilih orang<small>Satu per satu, jumlah tidak terbatas</small></span></label>
+        <div id="who-list" hidden>
+          <input type="text" id="q-gp" placeholder="Cari nama…" autocomplete="off" style="margin-top:6px">
+          <div class="pick" id="gp-pick"></div>
+          <div class="chips" id="gp-chips"></div>
+        </div>
+        <label class="opt" data-r="who"><input type="radio" name="who" value="new"><span>Semua akun yang daftar kurang dari 1 hari<small>Dihitung saat klaim (akun baru &lt; 24 jam)</small></span></label>
+
+        <label class="l" for="g-amt">Jumlah (Rp), bebas tanpa batas</label>
+        <input type="text" id="g-amt" inputmode="numeric" placeholder="contoh: 50000" autocomplete="off">
+        <p class="sub" id="g-amt-h" style="margin:4px 0 0"></p>
+
+        <h2 style="margin-top:16px">Kapan dibagikan</h2>
+        <label class="opt" data-r="when"><input type="radio" name="when" value="daily"><span>Setiap hari<small>Pada jam tertentu mengikuti zona waktu masing-masing pemain</small></span></label>
+        <div id="when-time" hidden class="time" style="margin:0 0 8px 4px">
+          <span>Jam (24 jam)</span><select id="g-h"></select><b>:</b><select id="g-m"></select>
+        </div>
+        <label class="opt" data-r="when"><input type="radio" name="when" value="login"><span>Saat baru login<small>Bisa diklaim sekali setiap kali pemain login</small></span></label>
+        <h2 style="margin-top:16px">Dalam sehari bisa diklaim berapa kali</h2>
+        <input type="number" id="g-per" min="1" max="1000" value="1" inputmode="numeric">
+        <h2 style="margin-top:16px">Kapan bisa diklaim lagi</h2>
+        <div class="time" id="g-cd-box"><input type="number" id="g-cd-h" min="0" max="9999" placeholder="jam" inputmode="numeric" style="width:90px"><b>:</b><input type="number" id="g-cd-m" min="0" max="59" placeholder="menit" inputmode="numeric" style="width:90px"><span>jam : menit lagi baru bisa diklaim (timer)</span></div>
+        <p class="sub" id="g-cd-h2" style="margin:4px 0 0">Timer jeda setelah klaim terakhir. Hanya bisa diisi jika klaim per hari lebih dari 1.</p>
+        <p class="msg" id="m-gf"></p>
+        <div class="foot"><button type="button" id="gf-cancel">Batalkan</button><button class="pri" type="button" id="gf-save">Simpan</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var KEY = ''; try { KEY = sessionStorage.getItem('mk') || ''; } catch (e) {}
+  var MUSIK = '{{MUSIK}}';
+  var players = [], gives = [], editing = null, picked = [], timer = null, MAX = 1e15;
+
+  function say(el, t, kind) { el.textContent = t || ''; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+  function rp(n) { return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function api(method, url, body) {
+    var h = { 'X-Admin-Key': KEY }; if (body !== undefined) h['Content-Type'] = 'application/json';
+    return fetch(url, { method: method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.status === 401 || r.status === 429) { if (r.status === 401) logout(); }
+        if (!r.ok || d.ok === false) throw new Error(d.error || ('Galat ' + r.status));
+        return d;
+      });
+    });
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // ---------- masuk / keluar
+  function show(on) { $('#login').hidden = on; $('#app').hidden = !on; }
+  function logout() { KEY = ''; try { sessionStorage.removeItem('mk'); } catch (e) {} stopTimer(); show(false); }
+  function enter() { show(true); go((location.hash || '').replace('#', '') || 'home'); }
+  $('#f-login').addEventListener('submit', function (e) {
+    e.preventDefault(); KEY = $('#key').value; say($('#m-login'), 'Memeriksa…');
+    api('GET', '/api/admin/ping').then(function () { try { sessionStorage.setItem('mk', KEY); } catch (er) {} $('#key').value = ''; say($('#m-login'), ''); enter(); })
+      .catch(function (er) { say($('#m-login'), er.message, 'err'); });
+  });
+  $('#b-out').addEventListener('click', logout);
+  $('#b-music').addEventListener('click', function () { location.href = MUSIK; });
+
+  // ---------- navigasi
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  function go(v) {
+    ['home', 'players', 'give', 'gform'].forEach(function (n) { $('#v-' + n).hidden = n !== v; });
+    stopTimer(); if (v !== 'gform') { try { history.replaceState(null, '', '#' + v); } catch (e) {} }
+    if (v === 'players') { loadPlayers(); timer = setInterval(loadPlayers, 10000); }
+    if (v === 'give') loadGives();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.getAttribute('data-go')); });
+
+  // ---------- PLAYER
+  function loadPlayers() {
+    return api('GET', '/api/admin/players').then(function (d) { players = d.players || []; drawPlayers(); say($('#m-pl'), ''); })
+      .catch(function (er) { say($('#m-pl'), er.message, 'err'); });
+  }
+  function drawPlayers() {
+    var q = $('#q-pl').value.trim().toLowerCase(), box = $('#pl-list'); box.textContent = '';
+    var list = players.filter(function (p) { return !q || p.name.toLowerCase().indexOf(q) >= 0; });
+    var on = players.filter(function (p) { return p.online; }).length, bn = players.filter(function (p) { return p.banned; }).length;
+    $('#pl-sum').textContent = players.length + ' akun · ' + on + ' online · ' + bn + ' diblokir';
+    if (!list.length) box.appendChild(el('p', 'sub', players.length ? 'Tidak ada nama yang cocok.' : 'Belum ada akun.'));
+    list.forEach(function (p) {
+      var it = el('div', 'item'), info = el('div', 'info'), b = el('b'), dot = el('span', 'dot' + (p.online ? ' on' : ''));
+      b.appendChild(dot); b.appendChild(document.createTextNode(p.name)); if (p.banned) b.appendChild(el('span', 'tag', 'BANNED'));
+      var sm = el('small'); sm.textContent = (p.online ? 'Online' : 'Offline') + ' · '; var m = el('span', 'money', rp(p.money)); sm.appendChild(m);
+      info.appendChild(b); info.appendChild(sm);
+      var act = el('div', 'act'), btn = el('button', p.banned ? '' : 'del', p.banned ? 'Unban' : 'Ban'); btn.type = 'button';
+      btn.addEventListener('click', function () {
+        if (!p.banned && !confirm('Ban akun "' + p.name + '"? Pemain langsung diputus dan tidak bisa login.')) return;
+        btn.disabled = true;
+        api('POST', '/api/admin/players/' + encodeURIComponent(p.name) + '/' + (p.banned ? 'unban' : 'ban')).then(loadPlayers).catch(function (er) { say($('#m-pl'), er.message, 'err'); btn.disabled = false; });
+      });
+      act.appendChild(btn); it.appendChild(info); it.appendChild(act); box.appendChild(it);
+    });
+  }
+  $('#q-pl').addEventListener('input', drawPlayers); $('#b-pr').addEventListener('click', loadPlayers);
+
+  // ---------- GIVEAWAY (daftar)
+  function who(g) {
+    if (g.target === 'all') return 'Semua orang';
+    if (g.target === 'new') return 'Akun daftar < 1 hari';
+    var u = g.users || []; return u.length + ' pemain: ' + u.slice(0, 6).join(', ') + (u.length > 6 ? ' …' : '');
+  }
+  function when(g) { return (g.when === 'login' ? 'Saat baru login' : 'Setiap hari jam ' + g.time + ' (waktu pemain)') + ' · ' + (g.perDay || 1) + 'x ' + (g.when === 'login' ? 'per login' : 'per hari') + ((g.perDay || 1) > 1 ? ', jeda ' + g.again.replace(':', ' jam ') + ' menit' : ''); }
+  function perSync() { var on = (+$('#g-per').value || 1) > 1; $('#g-cd-m').disabled = $('#g-cd-h').disabled = !on; $('#g-cd-box').style.opacity = on ? 1 : .45; if (!on) { $('#g-cd-m').value = ''; $('#g-cd-h').value = ''; } }
+  function loadGives() {
+    return api('GET', '/api/admin/giveaways').then(function (d) { gives = d.giveaways || []; if (d.max) MAX = d.max; drawGives(); say($('#m-g'), ''); })
+      .catch(function (er) { say($('#m-g'), er.message, 'err'); });
+  }
+  function drawGives() {
+    var box = $('#g-list'); box.textContent = '';
+    if (!gives.length) box.appendChild(el('p', 'sub', 'Belum ada giveaway. Ketuk "+ Tambahkan giveaway".'));
+    gives.forEach(function (g) {
+      var it = el('div', 'item'), info = el('div', 'info'), b = el('b'); b.appendChild(el('span', 'money', rp(g.amount)));
+      var s1 = el('small', null, 'Untuk: ' + who(g)), s2 = el('small', null, 'Kapan: ' + when(g));
+      info.appendChild(b); info.appendChild(s1); info.appendChild(document.createElement('br')); info.appendChild(s2);
+      var act = el('div', 'act'), ed = el('button', null, 'Edit'), dl = el('button', 'del', 'Hapus'); ed.type = dl.type = 'button';
+      ed.addEventListener('click', function () { openForm(g); });
+      dl.addEventListener('click', function () {
+        if (!confirm('Hapus giveaway ' + rp(g.amount) + '?')) return;
+        api('DELETE', '/api/admin/giveaways/' + g.id).then(loadGives).catch(function (er) { say($('#m-g'), er.message, 'err'); });
+      });
+      act.appendChild(ed); act.appendChild(dl); it.appendChild(info); it.appendChild(act); box.appendChild(it);
+    });
+  }
+  $('#b-gadd').addEventListener('click', function () { openForm(null); });
+
+  // ---------- GIVEAWAY (form)
+  (function () {
+    var h = $('#g-h'), m = $('#g-m'), i;
+    for (i = 0; i < 24; i++) h.appendChild(new Option(('0' + i).slice(-2), i));
+    for (i = 0; i < 60; i++) m.appendChild(new Option(('0' + i).slice(-2), i));
+  })();
+  function radio(name) { var r = document.querySelector('input[name=' + name + ']:checked'); return r ? r.value : ''; }
+  function syncForm() {
+    document.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('on', o.querySelector('input').checked); });
+    $('#who-list').hidden = radio('who') !== 'list'; $('#when-time').hidden = radio('when') !== 'daily';
+  }
+  document.querySelectorAll('.opt input').forEach(function (r) { r.addEventListener('change', syncForm); });
+  function digits() { return $('#g-amt').value.replace(/\D/g, '').replace(/^0+(?=\d)/, ''); }
+  $('#g-amt').addEventListener('input', function () {
+    var d = digits(); this.value = d.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    $('#g-amt-h').textContent = d ? rp(+d) : '';
+  });
+  function openForm(g) {
+    editing = g ? g.id : null; $('#gf-title').textContent = g ? 'Edit giveaway' : 'Tambah giveaway'; say($('#m-gf'), '');
+    picked = g && g.target === 'list' ? (g.users || []).slice() : [];
+    var w = g ? g.target : 'all', k = g ? g.when : 'daily';
+    document.querySelector('input[name=who][value=' + w + ']').checked = true; document.querySelector('input[name=when][value=' + k + ']').checked = true;
+    var t = g && g.when === 'daily' && g.time ? g.time.split(':') : ['00', '00']; $('#g-h').value = +t[0]; $('#g-m').value = +t[1];
+    $('#g-per').value = g ? (g.perDay || 1) : 1; $('#g-cd-h').value = g && g.perDay > 1 ? +g.again.split(':')[0] : ''; $('#g-cd-m').value = g && g.perDay > 1 ? +g.again.split(':')[1] : ''; perSync();
+    $('#g-amt').value = g ? String(g.amount).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : ''; $('#g-amt-h').textContent = g ? rp(g.amount) : '';
+    $('#q-gp').value = ''; syncForm();
+    ['home', 'players', 'give'].forEach(function (n) { $('#v-' + n).hidden = true; }); $('#v-gform').hidden = false; stopTimer(); window.scrollTo(0, 0);
+    api('GET', '/api/admin/players').then(function (d) { players = d.players || []; drawPick(); }).catch(function (er) { say($('#m-gf'), er.message, 'err'); });
+    drawPick();
+  }
+  function drawPick() {
+    var q = $('#q-gp').value.trim().toLowerCase(), box = $('#gp-pick'); box.textContent = '';
+    var names = players.map(function (p) { return p.name; });
+    picked.forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });           // nama yang sudah dipilih tapi akunnya tak ada tetap terlihat
+    var list = names.filter(function (n) { return !q || n.toLowerCase().indexOf(q) >= 0; });
+    if (!list.length) box.appendChild(el('p', 'sub', 'Tidak ada nama yang cocok.')).style.padding = '8px 10px';
+    list.forEach(function (n) {
+      var lb = el('label'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = picked.indexOf(n) >= 0;
+      cb.addEventListener('change', function () { var i = picked.indexOf(n); if (cb.checked && i < 0) picked.push(n); else if (!cb.checked && i >= 0) picked.splice(i, 1); drawChips(); });
+      lb.appendChild(cb); lb.appendChild(document.createTextNode(n)); box.appendChild(lb);
+    });
+    drawChips();
+  }
+  function drawChips() {
+    var box = $('#gp-chips'); box.textContent = '';
+    if (!picked.length) { box.appendChild(el('span', 'sub', 'Belum ada yang dipilih.')); return; }
+    picked.forEach(function (n) {
+      var c = el('span', 'chip', n), x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Hapus ' + n);
+      x.addEventListener('click', function () { picked.splice(picked.indexOf(n), 1); drawPick(); }); c.appendChild(x); box.appendChild(c);
+    });
+  }
+  $('#q-gp').addEventListener('input', drawPick);
+  $('#g-per').addEventListener('input', perSync);
+  $('#gf-cancel').addEventListener('click', function () { go('give'); });
+  $('#gf-save').addEventListener('click', function () {
+    var d = digits(), tg = radio('who'), wn = radio('when');
+    if (!tg) return say($('#m-gf'), 'Pilih untuk siapa.', 'err');
+    if (tg === 'list' && !picked.length) return say($('#m-gf'), 'Pilih minimal satu pemain.', 'err');
+    if (!d || +d < 1) return say($('#m-gf'), 'Isi jumlah Rp.', 'err');
+    if (+d > MAX) return say($('#m-gf'), 'Jumlah terlalu besar (maks ' + rp(MAX) + ').', 'err');
+    if (!wn) return say($('#m-gf'), 'Pilih kapan dibagikan.', 'err');
+    var per = Math.floor(+$('#g-per').value || 0), again = '';
+    if (per < 1 || per > 1000) return say($('#m-gf'), 'Klaim per hari harus 1–1000.', 'err');
+    if (per > 1) { var hh = $('#g-cd-h').value, mm = $('#g-cd-m').value; if (hh === '' || mm === '' || +hh < 0 || +hh > 9999 || +mm < 0 || +mm > 59) return say($('#m-gf'), 'Isi berapa jam:menit lagi bisa diklaim (minimal 0:01).', 'err'); again = Math.floor(+hh) + ':' + ('0' + Math.floor(+mm)).slice(-2); if (again === '0:00') return say($('#m-gf'), 'Jeda minimal 0:01.', 'err'); }
+    var body = { perDay: per, again: again, target: tg, users: tg === 'list' ? picked : [], amount: +d, when: wn, time: wn === 'daily' ? ('0' + $('#g-h').value).slice(-2) + ':' + ('0' + $('#g-m').value).slice(-2) : '' };
+    var btn = $('#gf-save'); btn.disabled = true; say($('#m-gf'), 'Menyimpan…');
+    api(editing ? 'PUT' : 'POST', '/api/admin/giveaways' + (editing ? '/' + editing : ''), body)
+      .then(function () { btn.disabled = false; go('give'); }).catch(function (er) { btn.disabled = false; say($('#m-gf'), er.message, 'err'); });
+  });
+
+  // ---------- mulai
+  if (KEY) api('GET', '/api/admin/ping').then(enter).catch(function () { show(false); }); else show(false);
+})();
+</script>
+</body>
+</html>

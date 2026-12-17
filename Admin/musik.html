@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Musik</title>
+<style>
+  :root { --bg: #0b1418; --card: #12222a; --line: #223742; --ink: #e8f1f4; --ink2: #9db3bc; --acc: #3ddbb7; --acc-ink: #04231c; --red: #ff7a6e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; } h2 { font-size: 15px; margin: 0 0 10px; }
+  p.sub { margin: 0 0 16px; color: var(--ink2); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  input[type=text], input[type=password] { width: 100%; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #0d1a20; color: var(--ink); padding: 0 12px; font: inherit; }
+  input[type=file] { width: 100%; color: var(--ink2); font: inherit; }
+  button { height: 38px; border-radius: 10px; border: 0; background: #1d3541; color: var(--ink); font: inherit; font-weight: 600; padding: 0 14px; cursor: pointer; }
+  button.pri { background: var(--acc); color: var(--acc-ink); } button.del { color: var(--red); } button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; } .row > input { flex: 1; min-width: 0; }
+  .msg { min-height: 20px; margin: 8px 0 0; font-size: 13px; } .msg.err { color: var(--red); } .msg.ok { color: var(--acc); }
+  label { display: block; font-size: 13px; color: var(--ink2); margin: 10px 0 4px; }
+  .track { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .track:first-child { border-top: 0; }
+  .tname { flex: 1 1 200px; min-width: 0; } .tname b { display: block; overflow-wrap: anywhere; } .tname small { color: var(--ink2); }
+  .tact { display: flex; gap: 6px; flex-wrap: wrap; } .tact button { height: 34px; padding: 0 11px; font-size: 13px; }
+  .edit { flex: 1 1 100%; display: flex; gap: 6px; }
+  .bar { height: 6px; background: #0d1a20; border-radius: 4px; overflow: hidden; margin-top: 6px; } .bar i { display: block; height: 100%; width: 0; background: var(--acc); transition: width .15s; }
+  .q { font-size: 13px; padding: 6px 0; } .q span { color: var(--ink2); }
+  audio { width: 100%; margin-top: 4px; }
+  .no { display: inline-block; min-width: 34px; text-align: center; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: #1d3541; color: var(--acc); font-size: 13px; font-weight: 700; }
+  .edit input.n { flex: 0 0 84px; width: 84px; } .edit { flex-wrap: wrap; } .edit input[type=text]:not(.n) { flex: 1 1 160px; width: auto; min-width: 0; }
+  .drop { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; padding: 26px 14px; border: 2px dashed var(--line); border-radius: 14px; cursor: pointer; color: var(--ink2); font-size: 13px; }
+  .drop b { color: var(--ink); font-size: 15px; } .drop.over { border-color: var(--acc); background: rgba(61,219,183,.08); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Admin Musik</h1>
+  <p class="sub" style="margin:0 0 8px"><a href="/admin" style="color:var(--acc)">← Panel admin</a></p>
+  <p class="sub">Halaman ini tidak ada di dalam game. Hanya bisa dibuka lewat alamatnya dan butuh kunci admin.</p>
+
+  <section class="card" id="login">
+    <h2>Masuk</h2>
+    <form class="row" id="f-login"><input type="password" id="key" placeholder="Kunci admin" autocomplete="current-password" required><button class="pri" type="submit">Masuk</button></form>
+    <p class="msg" id="m-login"></p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2>Upload musik</h2>
+      <label class="drop" id="drop" for="files"><b>Taruh file audio di sini</b><span>atau ketuk untuk memilih. Boleh banyak file sekaligus, format apa pun. Langsung diunggah; nama lagu = nama file tanpa ekstensi; nomor urut otomatis atau isi sendiri di bawah.</span></label>
+      <input type="file" id="files" multiple hidden>
+      <label for="uno">Nomor urut (opsional) <span id="nohint"></span></label>
+      <input type="text" id="uno" inputmode="numeric" maxlength="5" placeholder="Kosong = otomatis (nomor kosong terkecil)" autocomplete="off">
+      <div class="row" style="margin-top:8px"><span class="msg" id="m-up" style="margin:0;flex:1"></span></div>
+      <div id="queue"></div>
+      <p class="sub" id="limits" style="margin:10px 0 0"></p>
+    </section>
+
+    <section class="card">
+      <div class="row" style="margin-bottom:6px"><h2 style="flex:1;margin:0" id="count">Daftar musik</h2><button id="bre" type="button">Muat ulang</button><button id="bout" type="button">Keluar</button></div>
+      <div id="list"></div>
+      <p class="msg" id="m-list"></p>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var KEY = ''; try { KEY = sessionStorage.getItem('mk') || ''; } catch (e) {}
+  var maxBytes = 50 * 1048576, previewUrl = null, tracksNow = [];
+
+  function say(el, text, cls) { el.textContent = text || ''; el.className = 'msg' + (cls ? ' ' + cls : ''); }
+  function size(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  function api(method, url, body) {
+    var h = { 'X-Admin-Key': KEY }; if (body !== undefined) h['Content-Type'] = 'application/json';
+    return fetch(url, { method: method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { d.status = r.status; return d; });
+    });
+  }
+
+  function show(on) { $('#login').hidden = on; $('#app').hidden = !on; }
+  function logout() { KEY = ''; try { sessionStorage.removeItem('mk'); } catch (e) {} show(false); $('#list').textContent = ''; }
+
+  function load() {
+    return api('GET', '/api/admin/music').then(function (d) {
+      if (d.status === 401 || d.status === 429 || d.status === 503) { logout(); say($('#m-login'), d.error || 'Tidak bisa masuk.', 'err'); return; }
+      if (!d.ok) { say($('#m-list'), d.error || 'Gagal memuat.', 'err'); return; }
+      show(true); maxBytes = d.max || maxBytes;
+      $('#limits').textContent = 'Format: ' + d.exts + ' Maksimal ' + Math.round(maxBytes / 1048576) + ' MB per file.';
+      render(d.tracks || []);
+    }).catch(function () { say($('#m-login'), 'Tidak bisa menghubungi server.', 'err'); });
+  }
+
+  function freeFrom(n) { var u = {}; tracksNow.forEach(function (t) { u[t.no] = 1; }); n = Math.max(1, n || 1); while (u[n]) n++; return n; }
+  function hint() { $('#nohint').textContent = '· nomor kosong berikutnya: ' + freeFrom(1); }
+  function render(tracks) {
+    tracksNow = tracks; hint();
+    var box = $('#list'); box.textContent = '';
+    $('#count').textContent = 'Daftar musik (' + tracks.length + ')';
+    if (!tracks.length) { var p = document.createElement('p'); p.className = 'sub'; p.textContent = 'Belum ada musik. Upload di atas.'; box.appendChild(p); return; }
+    tracks.forEach(function (t) { box.appendChild(rowFor(t)); });
+  }
+
+  function rowFor(t) {
+    var row = document.createElement('div'); row.className = 'track';
+    var nm = document.createElement('div'); nm.className = 'tname';
+    var b = document.createElement('b'); var nb = document.createElement('span'); nb.className = 'no'; nb.textContent = t.no; b.appendChild(nb); b.appendChild(document.createTextNode(t.name)); var s = document.createElement('small'); s.textContent = size(t.size) + (t.added ? ' · ' + new Date(t.added).toLocaleDateString('id-ID') : '');
+    nm.appendChild(b); nm.appendChild(s);
+    var act = document.createElement('div'); act.className = 'tact';
+    var bp = btn('Dengar', function () { preview(t, row, bp); }), be = btn('Edit', function () { edit(t, row, nm); }), bd = btn('Hapus', function () { del(t); }); bd.className = 'del';
+    act.appendChild(bp); act.appendChild(be); act.appendChild(bd);
+    row.appendChild(nm); row.appendChild(act); return row;
+  }
+  function btn(text, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); return b; }
+
+  function edit(t, row, nm) {
+    if (row.querySelector('.edit')) return;
+    var f = document.createElement('form'); f.className = 'edit';
+    var n = document.createElement('input'); n.type = 'text'; n.className = 'n'; n.inputMode = 'numeric'; n.maxLength = 5; n.value = t.no; n.required = true; n.title = 'Nomor urut'; n.placeholder = 'No.';
+    var i = document.createElement('input'); i.type = 'text'; i.maxLength = 80; i.value = t.name; i.required = true; i.placeholder = 'Nama lagu';
+    var ok = document.createElement('button'); ok.type = 'submit'; ok.className = 'pri'; ok.textContent = 'Simpan';
+    var no = btn('Batal', function () { f.remove(); });
+    var er = document.createElement('p'); er.className = 'msg err'; er.style.flexBasis = '100%'; er.style.margin = '0';
+    f.appendChild(n); f.appendChild(i); f.appendChild(ok); f.appendChild(no); f.appendChild(er); row.appendChild(f); i.focus(); i.select();
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var v = i.value.trim(), num = parseInt(n.value, 10); er.textContent = '';
+      if (!v) return;
+      if (!/^\d{1,5}$/.test(n.value.trim()) || num < 1) { er.textContent = 'Nomor urut harus angka 1-99999.'; return; }
+      var clash = tracksNow.filter(function (x) { return x.no === num && x.id !== t.id; })[0];
+      if (clash) { er.textContent = 'Nomor ' + num + ' sudah dipakai "' + clash.name + '". Nomor kosong berikutnya: ' + freeFrom(num) + '.'; return; }
+      ok.disabled = true;
+      api('PUT', '/api/admin/music/' + encodeURIComponent(t.id), { name: v, no: num }).then(function (d) {
+        if (d.ok) { say($('#m-list'), 'Tersimpan.', 'ok'); load(); } else { ok.disabled = false; er.textContent = d.error || 'Gagal menyimpan.'; }
+      });
+    });
+  }
+
+  function del(t) {
+    if (!confirm('Hapus "' + t.name + '"? Lagu hilang dari server dan dari HP semua pemain.')) return;
+    api('DELETE', '/api/admin/music/' + encodeURIComponent(t.id)).then(function (d) {
+      if (d.ok) { say($('#m-list'), 'Lagu dihapus.', 'ok'); load(); } else say($('#m-list'), d.error || 'Gagal menghapus.', 'err');
+    });
+  }
+
+  // Dengar: ambil file dengan header kunci lalu putar dari blob (elemen <audio> tidak bisa kirim header).
+  function preview(t, row, b) {
+    var old = row.querySelector('audio'); if (old) { old.pause(); old.remove(); return; }
+    document.querySelectorAll('.track audio').forEach(function (a) { a.pause(); a.remove(); });
+    b.disabled = true; b.textContent = 'Memuat…';
+    fetch('/api/admin/music/' + encodeURIComponent(t.id) + '/file', { headers: { 'X-Admin-Key': KEY } }).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (blob) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = URL.createObjectURL(blob);
+      var a = document.createElement('audio'); a.controls = true; a.src = previewUrl; row.appendChild(a); a.play().catch(function () {});
+    }).catch(function () { say($('#m-list'), 'Gagal memuat lagu untuk didengar.', 'err'); }).then(function () { b.disabled = false; b.textContent = 'Dengar'; });
+  }
+
+  // Upload otomatis: file dari pilihan / seret-lepas / tempel masuk antrean, diunggah satu per satu dengan progres.
+  // Nama lagu = nama file tanpa ekstensi (diatur server).
+  var startNo = 0, queue = [], busy = false, done = 0, fail = 0, total = 0;
+  var AUDIO_EXT = /\.(mp3|mpga|mp2|m4a|m4b|mp4|aac|ogg|oga|opus|spx|wav|wave|flac|weba|webm|mka|mkv|wma|aif|aiff|aifc|amr|awb|3gp|3ga|3g2|caf|ac3|ec3|mid|midi|ape|wv|dsf|au|snd|mpc|tta|ra)$/i;
+  function enqueue(list) {
+    var raw = $('#uno').value.trim();
+    if (raw && !/^\d{1,5}$/.test(raw) || raw && parseInt(raw, 10) < 1) { say($('#m-up'), 'Nomor urut harus angka 1-99999.', 'err'); $('#files').value = ''; return; }
+    startNo = raw ? parseInt(raw, 10) : 0;
+    var files = Array.prototype.slice.call(list || []).filter(function (f) { return f && f.size > 0; });
+    if (!files.length) return;
+    if (startNo && files.length === 1 && !busy && freeFrom(startNo) !== startNo) { say($('#m-up'), 'Nomor ' + startNo + ' sudah dipakai. Nomor kosong berikutnya: ' + freeFrom(startNo) + '.', 'err'); $('#files').value = ''; return; }
+    files.forEach(function (f) { queue.push({ f: f, no: startNo && files.length === 1 ? startNo : 0, from: startNo && files.length > 1 ? startNo : 0 }); total++; });
+    if (!busy) run();
+    else say($('#m-up'), 'Mengunggah… ' + (done + fail) + '/' + total);
+  }
+  function item(f) {
+    var q = document.createElement('div'); q.className = 'q';
+    var lab = document.createElement('div'); lab.textContent = f.name + ' (' + size(f.size) + ') '; var st = document.createElement('span'); lab.appendChild(st);
+    var bar = document.createElement('div'); bar.className = 'bar'; var fill = document.createElement('i'); bar.appendChild(fill); q.appendChild(lab); q.appendChild(bar); $('#queue').appendChild(q);
+    return { st: st, fill: fill };
+  }
+  function bad(it, msg) { fail++; it.st.textContent = 'gagal: ' + msg; it.st.style.color = 'var(--red)'; }
+  function run() {
+    if (busy) return; busy = true; $('#queue').textContent = ''; done = fail = 0; total = queue.length;
+    (function next() {
+      if (!queue.length) {
+        busy = false; $('#files').value = '';
+        say($('#m-up'), done + ' berhasil' + (fail ? ', ' + fail + ' gagal' : '') + '.', fail ? 'err' : 'ok'); total = 0; load(); return;
+      }
+      var job = queue.shift(), f = job.f, it = item(f); say($('#m-up'), 'Mengunggah… ' + (done + fail + 1) + '/' + total);
+      if (f.size > maxBytes) { bad(it, 'lebih dari ' + Math.round(maxBytes / 1048576) + ' MB'); next(); return; }
+      if (f.type && !/^(audio|video)\//.test(f.type) && f.type !== 'application/ogg' && !AUDIO_EXT.test(f.name)) { bad(it, 'bukan file audio'); next(); return; }
+      it.st.textContent = 'mengunggah…';
+      var fd = new FormData(); fd.append('file', f);   // tanpa 'name': server memakai nama file tanpa ekstensi
+      if (job.no) fd.append('no', job.no); else if (job.from) fd.append('from', job.from);   // satu file: nomor persis; banyak file: mulai dari nomor kosong >= nomor ini
+      var x = new XMLHttpRequest(); x.open('POST', '/api/admin/music'); x.setRequestHeader('X-Admin-Key', KEY);
+      x.upload.onprogress = function (ev) { if (ev.lengthComputable) it.fill.style.width = Math.round(ev.loaded / ev.total * 100) + '%'; };
+      x.onload = function () {
+        var d = {}; try { d = JSON.parse(x.responseText); } catch (er) {}
+        if (x.status === 200 && d.ok) { done++; it.fill.style.width = '100%'; it.st.textContent = 'selesai: No. ' + d.track.no + ' ' + d.track.name; }
+        else bad(it, d.error || (x.status === 413 ? 'file terlalu besar untuk server' : 'galat ' + x.status));
+        next();
+      };
+      x.onerror = function () { bad(it, 'koneksi terputus'); next(); };
+      x.send(fd);
+    })();
+  }
+  $('#files').addEventListener('change', function () { enqueue($('#files').files); });
+  var drop = $('#drop');
+  ['dragenter', 'dragover'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer) enqueue(e.dataTransfer.files); });
+  // seret-lepas di mana saja di halaman juga diterima (setelah masuk)
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); if (!$('#app').hidden && e.dataTransfer && e.target !== drop && !drop.contains(e.target)) enqueue(e.dataTransfer.files); });
+  window.addEventListener('paste', function (e) { if (!$('#app').hidden && e.clipboardData) enqueue(e.clipboardData.files); });
+
+  $('#f-login').addEventListener('submit', function (e) {
+    e.preventDefault(); KEY = $('#key').value; say($('#m-login'), 'Memeriksa…');
+    load().then(function () { if (!$('#app').hidden) { try { sessionStorage.setItem('mk', KEY); } catch (er) {} $('#key').value = ''; say($('#m-login'), ''); } });
+  });
+  $('#bre').addEventListener('click', load); $('#bout').addEventListener('click', logout);
+  if (KEY) load();
+})();
+</script>
+</body>
+</html>

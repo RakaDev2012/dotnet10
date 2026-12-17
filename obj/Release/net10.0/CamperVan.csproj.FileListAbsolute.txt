@@ -1,0 +1,2 @@
+/home/claude/dotnet10/obj/Release/net10.0/rpswa.dswa.cache.json
+/home/claude/dotnet10/obj/Release/net10.0/CamperVan.GeneratedMSBuildEditorConfig.editorconfig

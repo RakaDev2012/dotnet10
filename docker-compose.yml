@@ -8,4 +8,10 @@ services:
     environment:
       ASPNETCORE_HTTP_PORTS: "80"
       ASPNETCORE_ENVIRONMENT: Production
+      Music__AdminKey: "${ADMIN_KEY:-}"   # isi minimal 8 karakter untuk /musik-admin dan /admin
+    volumes:
+      - campervan-data:/data
     restart: unless-stopped
+
+volumes:
+  campervan-data:

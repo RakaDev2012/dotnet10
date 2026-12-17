@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CamperVan</RootNamespace>
+    <AssemblyName>CamperVan</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Halaman admin musik dibenamkan di dll (bukan di wwwroot), jadi tidak ikut daftar unduhan game dan tidak bisa dibuka sebagai file statis. -->
+    <EmbeddedResource Include="Admin\musik.html" LogicalName="musik-admin.html" />
+    <EmbeddedResource Include="Admin\panel.html" LogicalName="panel-admin.html" />
+  </ItemGroup>
+
+</Project>

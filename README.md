@@ -88,7 +88,7 @@ Opsional via CLI Altare:
 altr docker create dotnet10 ghcr.io/rakadev2012/dotnet10:latest --port 80 --auto-update
 ```
 
-Image saat ini menyertakan starter web CamperVan, menghasilkan `CamperVan.dll`, serta melayani `wwwroot/index.html` di `/`, `/api`, dan `/health`. Ganti project di repo dengan aplikasi .NET 10 Anda; nama assembly tidak perlu di-hardcode di Dockerfile. Untuk web apps, letakkan `wwwroot` di dalam folder project web (sejajar dengan `.csproj`). Untuk WebSocket di browser yang mengakses halaman HTTPS, gunakan `wss://`; dokumentasi Altare menyatakan koneksi WSS memerlukan proxy di depan yang menangani TLS.
+Image ini menyertakan **aplikasi CamperVan v3.65 lengkap** (server ASP.NET Core 10 + game Three.js, termasuk `three.min.js` r149 lokal), menghasilkan `CamperVan.dll`, melayani game di `/`, API di `/api/...`, WebSocket multiplayer di port yang sama, dan `/health`. Data pemain (akun, dunia, musik) ada di `/data` (`Data__Dir`); pasang sebagai volume agar tidak hilang saat container dibuat ulang. Isi `Music__AdminKey` (min. 8 karakter) untuk membuka `/musik-admin` dan `/admin`. Ganti project di repo dengan aplikasi .NET 10 Anda; nama assembly tidak perlu di-hardcode di Dockerfile. Untuk web apps, letakkan `wwwroot` di dalam folder project web (sejajar dengan `.csproj`). Untuk WebSocket di browser yang mengakses halaman HTTPS, gunakan `wss://`; dokumentasi Altare menyatakan koneksi WSS memerlukan proxy di depan yang menangani TLS.
 
 ## Referensi
 

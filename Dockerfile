@@ -28,11 +28,15 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app/wwwroot
 COPY --from=build /app/publish/ ./
 
-ENV ASPNETCORE_HTTP_PORTS=80 \
+# Data pemain (akun, dunia, musik) disimpan di /data agar bisa dipasang sebagai volume.
+ENV Data__Dir=/data \
+    ASPNETCORE_HTTP_PORTS=80 \
     ASPNETCORE_ENVIRONMENT=Production \
     DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false \
     DOTNET_USE_POLLING_FILE_WATCHER=1
 
+RUN mkdir -p /data
+VOLUME /data
 EXPOSE 80
 USER 0
 # Altare Start command replaces this default CMD when one is configured.
