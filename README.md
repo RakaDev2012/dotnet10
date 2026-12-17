@@ -10,6 +10,8 @@ Untuk mencegah error batas `inotify` di host/container, image menonaktifkan relo
 
 Port 80 berada di bawah 1024, jadi image menjalankan proses sebagai root agar dapat bind ke port tersebut. Untuk aplikasi web, WebSocket dapat berbagi port HTTP 80 melalui HTTP Upgrade—tidak perlu port kedua—tetapi project aplikasi tetap harus mengimplementasikan endpoint WebSocket atau SignalR. Environment variable port hanya mengatur binding Kestrel; tidak membuat endpoint WebSocket secara otomatis.
 
+Starter endpoint `/api` menerima **GET, POST, PUT, PATCH, DELETE, HEAD, dan OPTIONS**. `OPTIONS` mengembalikan status 204 dengan header `Allow`; `HEAD` mengembalikan header/status tanpa body. Ini hanya contoh route starter: project aplikasi Anda harus memetakan method yang dibutuhkan pada route-nya sendiri. Jika request berasal dari origin browser yang berbeda, konfigurasi CORS juga diperlukan—membuka method saja tidak otomatis mengizinkan CORS preflight.
+
 ## Build project yang dipilih
 
 Secara default Dockerfile mencari tepat satu `.csproj` di repo. Bila hanya ada satu project, project tersebut otomatis dipublish. Bila repo memiliki beberapa `.csproj`, tentukan project yang akan dibangun pada GitHub:
