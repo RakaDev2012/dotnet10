@@ -27,8 +27,6 @@ RUN set -eu; \
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app/wwwroot
 COPY --from=build /app/publish/ ./
-COPY docker/start-app.sh /usr/local/bin/start-app
-RUN chmod 755 /usr/local/bin/start-app
 
 ENV ASPNETCORE_HTTP_PORTS=8080 \
     ASPNETCORE_ENVIRONMENT=Production \
@@ -37,4 +35,4 @@ ENV ASPNETCORE_HTTP_PORTS=8080 \
 
 EXPOSE 8080
 USER $APP_UID
-ENTRYPOINT ["/usr/local/bin/start-app"]
+CMD ["dotnet", "./CamperVan.dll"]
