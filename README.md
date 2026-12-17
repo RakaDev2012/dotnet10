@@ -4,6 +4,8 @@ Image ini membangun project .NET 10 dengan **SDK `10.0`** lalu menjalankannya pa
 
 Image akhir lebih kecil daripada SDK image, berjalan sebagai user non-root, dan menaruh seluruh hasil publish di **`/app/wwwroot`**. Direktori itu juga menjadi working directory container. Launcher otomatis memilih assembly dari satu file `.runtimeconfig.json` di sana, atau gunakan `APP_DLL`/Start command untuk memilihnya. Untuk aplikasi web, port default adalah **8080**. Worker dan console app tidak perlu port.
 
+Untuk mencegah error batas `inotify` di host/container, image menonaktifkan reload otomatis file konfigurasi (`DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false`) dan mengaktifkan polling untuk watcher `PhysicalFileProvider` (`DOTNET_USE_POLLING_FILE_WATCHER=1`). Aplikasi tetap membaca konfigurasi saat startup; perubahan konfigurasi berbasis file memerlukan restart container.
+
 > `wwwroot` pada image ini (`/app/wwwroot`) adalah direktori aplikasi hasil publish: DLL utama, file `.deps.json`, `.runtimeconfig.json`, serta file aplikasi lainnya berada di sana. Untuk project web, folder konten statis sumber bernama `wwwroot` ikut dipaketkan sebagai subfolder `/app/wwwroot/wwwroot`.
 
 ## Build project yang dipilih

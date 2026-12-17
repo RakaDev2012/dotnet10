@@ -31,7 +31,9 @@ COPY docker/start-app.sh /usr/local/bin/start-app
 RUN chmod 755 /usr/local/bin/start-app
 
 ENV ASPNETCORE_HTTP_PORTS=8080 \
-    ASPNETCORE_ENVIRONMENT=Production
+    ASPNETCORE_ENVIRONMENT=Production \
+    DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false \
+    DOTNET_USE_POLLING_FILE_WATCHER=1
 
 EXPOSE 8080
 USER $APP_UID
