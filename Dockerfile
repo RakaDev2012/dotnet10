@@ -25,7 +25,7 @@ RUN set -eu; \
       /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
-WORKDIR /app
+WORKDIR /app/wwwroot
 COPY --from=build /app/publish/ ./
 COPY docker/start-app.sh /usr/local/bin/start-app
 RUN chmod 755 /usr/local/bin/start-app

@@ -8,7 +8,7 @@ fi
 
 app="${APP_DLL:-}"
 if [ -z "$app" ]; then
-    set -- /app/*.runtimeconfig.json
+    set -- /app/wwwroot/*.runtimeconfig.json
     if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
         echo "Unable to identify one .NET app. Set APP_DLL (for example: CamperVan.dll)." >&2
         exit 1
@@ -23,8 +23,12 @@ case "$app" in
 esac
 
 case "$app" in
+    ./*) app="${app#./}" ;;
+esac
+
+case "$app" in
     /*) target="$app" ;;
-    *) target="/app/$app" ;;
+    *) target="./$app" ;;
 esac
 
 if [ ! -f "$target" ]; then

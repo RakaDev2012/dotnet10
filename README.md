@@ -2,9 +2,9 @@
 
 Image ini membangun project .NET 10 dengan **SDK `10.0`** lalu menjalankannya pada **ASP.NET Core Runtime `10.0`** resmi Microsoft. Base ASP.NET runtime juga mencakup .NET runtime sehingga satu image dapat menjalankan aplikasi framework-dependent .NET 10 untuk **ASP.NET Core web/API, worker service, dan console app** di Linux. Tag `10.0` mengikuti patch servicing terbaru dari Microsoft Container Registry.
 
-Image akhir lebih kecil daripada SDK image, berjalan sebagai user non-root, dan memiliki launcher fleksibel: otomatis memilih assembly dari satu file `.runtimeconfig.json`, atau gunakan `APP_DLL`/Start command untuk memilihnya. Untuk aplikasi web, port default adalah **8080**. Worker dan console app tidak perlu port.
+Image akhir lebih kecil daripada SDK image, berjalan sebagai user non-root, dan menaruh seluruh hasil publish di **`/app/wwwroot`**. Direktori itu juga menjadi working directory container. Launcher otomatis memilih assembly dari satu file `.runtimeconfig.json` di sana, atau gunakan `APP_DLL`/Start command untuk memilihnya. Untuk aplikasi web, port default adalah **8080**. Worker dan console app tidak perlu port.
 
-> `wwwroot` adalah folder konten statis untuk aplikasi web, bukan tempat menyimpan DLL. Hasil publish (termasuk DLL utama) berada di `/app`; pada project ASP.NET, `wwwroot` ikut dipaketkan ke hasil publish.
+> `wwwroot` pada image ini (`/app/wwwroot`) adalah direktori aplikasi hasil publish: DLL utama, file `.deps.json`, `.runtimeconfig.json`, serta file aplikasi lainnya berada di sana. Untuk project web, folder konten statis sumber bernama `wwwroot` ikut dipaketkan sebagai subfolder `/app/wwwroot/wwwroot`.
 
 ## Build project yang dipilih
 
@@ -24,7 +24,7 @@ Jika hasil publish hanya memiliki satu aplikasi, launcher akan menemukan DLL-nya
 - Name: `APP_DLL`
 - Value: `CamperVan.dll` (atau nama DLL lain dari hasil publish)
 
-Nilai `CamperVan` tanpa akhiran `.dll` juga diterima. Alternatifnya, masukkan Start command `dotnet CamperVan.dll`; command yang diberikan platform akan dijalankan sebagai pengganti deteksi otomatis.
+Nilai `CamperVan` tanpa akhiran `.dll` juga diterima. Alternatifnya, masukkan Start command `dotnet ./CamperVan.dll`. Container menjalankan command dari working directory `/app/wwwroot`, sehingga DLL yang dipanggil berada di `/app/wwwroot/CamperVan.dll`. Command dari platform akan dijalankan sebagai pengganti deteksi otomatis.
 
 ## Uji lokal
 
