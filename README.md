@@ -2,11 +2,13 @@
 
 Image ini membangun project .NET 10 dengan **SDK `10.0`** lalu menjalankannya pada **ASP.NET Core Runtime `10.0`** resmi Microsoft. Base ASP.NET runtime juga mencakup .NET runtime sehingga satu image dapat menjalankan aplikasi framework-dependent .NET 10 untuk **ASP.NET Core web/API, worker service, dan console app** di Linux. Tag `10.0` mengikuti patch servicing terbaru dari Microsoft Container Registry.
 
-Image akhir lebih kecil daripada SDK image, berjalan sebagai user non-root, dan menaruh seluruh hasil publish di **`/app/wwwroot`**. Direktori itu juga menjadi working directory container. Command default image adalah `dotnet ./CamperVan.dll`; Altare dapat menggantinya dengan Start command seperti `dotnet ./NamaAplikasi.dll`. Untuk aplikasi web, port default adalah **8080**. Worker dan console app tidak perlu port.
+Image akhir menggunakan .NET 10 ASP.NET Core Runtime dan menaruh seluruh hasil publish di **`/app/wwwroot`**, yang juga menjadi working directory container. Fallback command image adalah `dotnet ./CamperVan.dll`, tetapi tidak dikunci dengan `ENTRYPOINT`; Altare Start command dapat menggantinya, misalnya menjadi `dotnet ./NamaAplikasi.dll`. ASP.NET Core dikonfigurasi mendengarkan port **80**. Worker/console tanpa HTTP tidak memerlukan port.
 
 Untuk mencegah error batas `inotify` di host/container, image menonaktifkan reload otomatis file konfigurasi (`DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false`) dan mengaktifkan polling untuk watcher `PhysicalFileProvider` (`DOTNET_USE_POLLING_FILE_WATCHER=1`). Aplikasi tetap membaca konfigurasi saat startup; perubahan konfigurasi berbasis file memerlukan restart container.
 
 > `wwwroot` pada image ini (`/app/wwwroot`) adalah direktori aplikasi hasil publish: DLL utama, file `.deps.json`, `.runtimeconfig.json`, serta file aplikasi lainnya berada di sana. Untuk project web, folder konten statis sumber bernama `wwwroot` ikut dipaketkan sebagai subfolder `/app/wwwroot/wwwroot`.
+
+Port 80 berada di bawah 1024, jadi image menjalankan proses sebagai root agar dapat bind ke port tersebut. Untuk aplikasi web, WebSocket dapat berbagi port HTTP 80 melalui HTTP Upgrade—tidak perlu port kedua—tetapi project aplikasi tetap harus mengimplementasikan endpoint WebSocket atau SignalR. Environment variable port hanya mengatur binding Kestrel; tidak membuat endpoint WebSocket secara otomatis.
 
 ## Build project yang dipilih
 
@@ -27,7 +29,7 @@ Di **Settings → Image → Start command**, masukkan command lengkap, misalnya:
 dotnet ./CamperVan.dll
 ```
 
-Untuk aplikasi lain, ganti dengan nama assembly dari hasil publish, misalnya `dotnet ./MyGame.dll`. Image tidak menetapkan `ENTRYPOINT` yang mengunci command; Altare mengganti `CMD` default. Command dijalankan dari `/app/wwwroot`, jadi file DLL harus berada di `/app/wwwroot/NamaAplikasi.dll`. Pastikan project aplikasi dan resource-nya dipilih/dipublish saat build; Start command hanya menjalankan file yang sudah ada di image, bukan mengunggah aplikasi atau resource.
+Untuk aplikasi lain, ganti dengan nama assembly dari hasil publish, misalnya `dotnet ./MyGame.dll`. Image tidak menetapkan `ENTRYPOINT` tetap; Start command Altare mengganti `CMD` fallback sepenuhnya. Command dijalankan dari `/app/wwwroot`, jadi file DLL harus berada di `/app/wwwroot/NamaAplikasi.dll`. Pastikan project aplikasi dan resource-nya dipilih/dipublish saat build; Start command hanya menjalankan file yang sudah ada di image, bukan mengunggah aplikasi atau resource.
 
 ## Uji lokal
 
@@ -43,7 +45,7 @@ Untuk menguji command aplikasi lain:
 docker compose run --build --rm --service-ports app dotnet ./MyGame.dll
 ```
 
-Uji endpoint starter web di <http://localhost:8080/> dan `http://localhost:8080/health`, lalu berhenti dengan:
+Uji endpoint starter web di <http://localhost/> dan `http://localhost/health`, lalu berhenti dengan:
 
 ```sh
 docker compose down
@@ -53,13 +55,13 @@ Atau langsung build/run:
 
 ```sh
 docker build -t dotnet10:latest .
-docker run --rm -p 8080:8080 dotnet10:latest
+docker run --rm -p 80:80 dotnet10:latest dotnet ./CamperVan.dll
 ```
 
 Command dapat mengganti nilai default setelah nama image:
 
 ```sh
-docker run --rm -p 8080:8080 dotnet10:latest dotnet ./MyGame.dll
+docker run --rm -p 80:80 dotnet10:latest dotnet ./MyGame.dll
 ```
 
 Untuk repo dengan beberapa project, berikan build argument:
@@ -76,16 +78,16 @@ Push perubahan ke branch `main`. GitHub Actions membangun image `linux/amd64` da
 ghcr.io/rakadev2012/dotnet10:latest
 ```
 
-Di Altare pilih **Apps → New app → Docker image**, masukkan image tersebut, lalu **Check**. Pilih port **8080** untuk app web/API. Untuk worker/console yang tidak menerima HTTP, biarkan pilihan port kosong. Image GHCR harus **Public** agar bisa ditarik tanpa registry login. Aktifkan **Update automatically** agar tag `latest` diperiksa berkala.
+Di Altare pilih **Apps → New app → Docker image**, masukkan image tersebut, lalu **Check**. Pilih port **80** untuk app web/API/WebSocket dan isi Start command, misalnya `dotnet ./NamaAplikasi.dll`. Untuk worker/console yang tidak menerima HTTP, biarkan pilihan port kosong. Image GHCR harus **Public** agar bisa ditarik tanpa registry login. Aktifkan **Update automatically** agar tag `latest` diperiksa berkala.
 
 Opsional via CLI Altare:
 
 ```sh
-altr docker create dotnet10 ghcr.io/rakadev2012/dotnet10:latest --port 8080 --auto-update
+altr docker create dotnet10 ghcr.io/rakadev2012/dotnet10:latest --port 80 --auto-update
 ```
 
-Image saat ini menyertakan starter web CamperVan, menghasilkan `CamperVan.dll`, serta melayani `wwwroot/index.html` di `/`, `/api`, dan `/health`. Ganti project di repo dengan aplikasi .NET 10 Anda; nama assembly tidak perlu di-hardcode di Dockerfile. Untuk web apps, letakkan `wwwroot` di dalam folder project web (sejajar dengan `.csproj`).
+Image saat ini menyertakan starter web CamperVan, menghasilkan `CamperVan.dll`, serta melayani `wwwroot/index.html` di `/`, `/api`, dan `/health`. Ganti project di repo dengan aplikasi .NET 10 Anda; nama assembly tidak perlu di-hardcode di Dockerfile. Untuk web apps, letakkan `wwwroot` di dalam folder project web (sejajar dengan `.csproj`). Untuk WebSocket di browser yang mengakses halaman HTTPS, gunakan `wss://`; dokumentasi Altare menyatakan koneksi WSS memerlukan proxy di depan yang menangani TLS.
 
 ## Referensi
 
-[Microsoft ASP.NET Core Runtime image](https://mcr.microsoft.com/artifact/mar/dotnet/aspnet/about) · [Microsoft containerize .NET apps](https://learn.microsoft.com/en-us/dotnet/core/docker/build-container) · [Altare Docker Apps](https://docs.altare.gg/apps/docker)
+[Microsoft ASP.NET Core Runtime image](https://mcr.microsoft.com/artifact/mar/dotnet/aspnet/about) · [Microsoft containerize .NET apps](https://learn.microsoft.com/en-us/dotnet/core/docker/build-container) · [Altare Docker Apps](https://docs.altare.gg/apps/docker) · [Altare WebSockets](https://altare.gg/en/help/apps/websockets)

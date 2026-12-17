@@ -3,8 +3,9 @@ services:
     build: .
     image: dotnet10:latest
     ports:
-      - "8080:8080"
+      - "80:80"
+    command: ["dotnet", "./CamperVan.dll"]
     environment:
-      ASPNETCORE_HTTP_PORTS: "8080"
+      ASPNETCORE_HTTP_PORTS: "80"
       ASPNETCORE_ENVIRONMENT: Production
     restart: unless-stopped

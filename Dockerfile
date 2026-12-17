@@ -28,11 +28,12 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app/wwwroot
 COPY --from=build /app/publish/ ./
 
-ENV ASPNETCORE_HTTP_PORTS=8080 \
+ENV ASPNETCORE_HTTP_PORTS=80 \
     ASPNETCORE_ENVIRONMENT=Production \
     DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false \
     DOTNET_USE_POLLING_FILE_WATCHER=1
 
-EXPOSE 8080
-USER $APP_UID
+EXPOSE 80
+USER 0
+# Altare Start command replaces this default CMD when one is configured.
 CMD ["dotnet", "./CamperVan.dll"]
