@@ -7,4 +7,5 @@ services:
     environment:
       ASPNETCORE_HTTP_PORTS: "8080"
       ASPNETCORE_ENVIRONMENT: Production
+      APP_DLL: ${APP_DLL:-}
     restart: unless-stopped
