@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Template awal website CamperVan dengan ASP.NET Core .NET 10.">
+  <title>CamperVan — mulai petualangan</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="CamperVan beranda">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>CamperVan</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#fitur">Fitur</a>
+      <a class="nav-cta" href="/health">Status aplikasi</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TEMPLATE WEBSITE · .NET 10</p>
+        <h1 id="hero-title">Ruang untuk<br><em>petualangan baru.</em></h1>
+        <p class="lead">Ini halaman awal CamperVan. Ganti teks, warna, dan bagian-bagiannya sesuai kebutuhan aplikasi Anda.</p>
+        <a class="button" href="#fitur">Lihat template <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustrasi sederhana van di alam">
+        <div class="sun"></div>
+        <div class="mountain mountain-back"></div>
+        <div class="mountain mountain-front"></div>
+        <div class="road"></div>
+        <div class="van">
+          <div class="van-window"></div>
+          <div class="van-door"></div>
+          <div class="wheel wheel-left"></div>
+          <div class="wheel wheel-right"></div>
+        </div>
+        <span class="art-label">JALAN TERBUKA, IDE BARU</span>
+      </div>
+    </section>
+
+    <section class="details" id="tentang">
+      <div>
+        <p class="eyebrow">MULAI DARI SINI</p>
+        <h2>Website Anda sudah punya tempat.</h2>
+      </div>
+      <p class="details-copy">Halaman ini disajikan dari folder <code>wwwroot</code>. Tambahkan aset CSS, JavaScript, gambar, atau halaman HTML Anda di folder yang sama.</p>
+    </section>
+
+    <section class="feature-grid" id="fitur" aria-label="Informasi template">
+      <article class="feature-card">
+        <span class="card-number">01</span>
+        <h3>Frontend statis</h3>
+        <p>HTML dan CSS sederhana, tanpa dependensi eksternal. Ubah langsung sesuai identitas produk Anda.</p>
+      </article>
+      <article class="feature-card">
+        <span class="card-number">02</span>
+        <h3>Backend siap</h3>
+        <p>API tersedia di <a href="/api"><code>/api</code></a> dan pemeriksaan kesehatan di <a href="/health"><code>/health</code></a>.</p>
+      </article>
+      <article class="feature-card">
+        <span class="card-number">03</span>
+        <h3>Siap dikembangkan</h3>
+        <p>File statis ini ikut dipaketkan saat Docker image dibangun ulang dan dipasang di Altare.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>CamperVan</span>
+    <span>Template awal · ASP.NET Core 10</span>
+  </footer>
+</body>
+</html>

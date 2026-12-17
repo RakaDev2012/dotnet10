@@ -1,9 +1,12 @@
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-app.MapGet("/", () => Results.Ok(new
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+app.MapGet("/api", () => Results.Ok(new
 {
-    name = "dotnet10",
+    name = "CamperVan",
     message = "ASP.NET Core 10 is running.",
     environment = app.Environment.EnvironmentName
 }));
