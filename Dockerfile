@@ -32,7 +32,6 @@ COPY --from=build /app/publish/ ./
 ENV Data__Dir=/data \
     ASPNETCORE_HTTP_PORTS=80 \
     ASPNETCORE_ENVIRONMENT=Production \
-    DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false \
     DOTNET_USE_POLLING_FILE_WATCHER=1
 
 RUN mkdir -p /data
